@@ -1,4 +1,4 @@
-import { registerBrushGesture } from "./managers/brushGesture";
+import { registerBrushGesture, syncToolWidth } from "./managers/brushGesture";
 import { handleCustomShortcut } from "./managers/customShortcuts";
 import { syncFrameAnchors, readFrameProperty, resolveThumbnailFrame } from "src/utils/frameMetadata";
 import { readDrawingPreviewElements } from "src/utils/drawingPreviewScene";
@@ -6073,6 +6073,7 @@ export default class ExcalidrawView
   private lastEquationFiles: BinaryFiles;
 
   public onChange(et: ExcalidrawElement[], st: AppState, files: BinaryFiles) {
+    syncToolWidth(this, st.activeTool.type, st.currentItemStrokeWidth);
     if (this.excalidrawAPI && this.excalidrawData?.getEquationEntries()?.next().value &&
       (this.lastEquationElements !== et || this.lastEquationFiles !== files) && !this.equationRefreshPending) {
       this.equationRefreshPending = true;

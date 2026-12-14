@@ -6,7 +6,7 @@ import { CaptureUpdateAction, DEVICE } from "src/constants/constants";
 import { t } from "src/lang/helpers";
 import { getViewColorPalette } from "src/utils/excalidrawViewUtils";
 import type ExcalidrawView from "../ExcalidrawView";
-import { clampSize, dragSize } from "./brushSize";
+import { clampSize, dragSize, WidthMemory } from "./brushSize";
 
 const SIZE_TOOLS = ["freedraw", "rectangle", "diamond", "ellipse", "arrow", "line", "text"];
 const COLOR_TOOLS = [...SIZE_TOOLS, "stickynote", "frame"];
@@ -17,6 +17,18 @@ const DRAG_THRESHOLD = 4;
 
 type Api = NonNullable<ExcalidrawView["excalidrawAPI"]>;
 type Element = ReturnType<Api["getSceneElements"]>[number];
+
+const widthMemories = new WeakMap<ExcalidrawView, WidthMemory>();
+
+/** Called on every editor change: swaps pen and shape widths with the tool. */
+export function syncToolWidth(view: ExcalidrawView, tool: string, width: number | undefined): void {
+  const restore = widthMemories.get(view)?.update(tool, width);
+  if (!restore) return;
+  view.ownerWindow.setTimeout(() => view.excalidrawAPI?.updateScene({
+    appState: { currentItemStrokeWidth: restore.width },
+    captureUpdate: CaptureUpdateAction.NEVER,
+  }));
+}
 
 export function registerBrushGesture(view: ExcalidrawView): void {
   let closePopup: (() => void) | null = null;
@@ -48,11 +60,14 @@ export function registerBrushGesture(view: ExcalidrawView): void {
     const win = view.ownerWindow;
     const isText = type === "text";
     const freedraw = type === "freedraw";
+    // With the selection tool only the selected elements change.
+    const drawing = COLOR_TOOLS.includes(tool);
     const startSize = isText
       ? state.currentItemFontSize
-      : state.currentItemStrokeWidth ||
+      : (!drawing && selected[0].strokeWidth) || state.currentItemStrokeWidth ||
         (STROKE_WIDTHS[state.currentItemStrokeWidthKey] ?? 2) * (freedraw ? 0.5 : 1);
-    const canResize = SIZE_TOOLS.includes(type);
+    // The size of already written text is not changed by dragging.
+    const canResize = SIZE_TOOLS.includes(type) && (drawing || !isText);
     const { clientX: x, clientY: y, pointerId } = event;
     let size = startSize;
     let dragging = false;
@@ -60,6 +75,11 @@ export function registerBrushGesture(view: ExcalidrawView): void {
 
     const onMove = (move: PointerEvent) => {
       if (move.pointerId !== pointerId) return;
+      // The release can get lost, e.g. after switching windows.
+      if (!(move.buttons & 2)) {
+        finish();
+        return;
+      }
       move.preventDefault();
       move.stopImmediatePropagation();
       const dx = move.clientX - x;
@@ -68,8 +88,14 @@ export function registerBrushGesture(view: ExcalidrawView): void {
       const zoom = state.zoom.value;
       size = dragSize(startSize, dx, isText, freedraw, zoom);
       const captureUpdate = CaptureUpdateAction.NEVER;
-      if (isText) api.updateScene({ appState: { currentItemFontSize: size }, captureUpdate });
-      else api.updateScene({ appState: { currentItemStrokeWidth: size }, captureUpdate });
+      if (drawing && isText) api.updateScene({ appState: { currentItemFontSize: size }, captureUpdate });
+      else if (drawing) {
+        const kind = WidthMemory.kindOf(type);
+        if (kind && !widthMemories.has(view)) {
+          widthMemories.set(view, new WidthMemory(kind, state.currentItemStrokeWidth));
+        }
+        api.updateScene({ appState: { currentItemStrokeWidth: size }, captureUpdate });
+      }
       preview ??= doc.body.createDiv({ cls: "excalidraw-brush-preview" });
       // Rendered pen lines are about 4.25 times wider than their stroke width.
       const diameter = Math.max(2, size * (freedraw ? 4.25 : 1) * zoom);
@@ -91,6 +117,7 @@ export function registerBrushGesture(view: ExcalidrawView): void {
       win.removeEventListener("pointermove", onMove, true);
       win.removeEventListener("pointerup", onUp, true);
       win.removeEventListener("pointercancel", onCancel, true);
+      win.removeEventListener("blur", onCancel);
       preview?.remove();
       endDrag = null;
       // Windows fires contextmenu right after the button is released.
@@ -105,7 +132,10 @@ export function registerBrushGesture(view: ExcalidrawView): void {
       if (!dragging) {
         closePopup = openColorPopup(view, type, x, y, () => (closePopup = null));
       } else if (!isText && selected.length) {
-        updateElements(api, selected, "strokeWidth", clampSize(size, false));
+        // Pen widths are on half the scale of shape widths.
+        updateElements(api, selected, "strokeWidth", (el) => clampSize(
+          size * (freedraw === (el.type === "freedraw") ? 1 : freedraw ? 2 : 0.5), false,
+        ));
       }
     };
     const onCancel = () => finish();
@@ -113,12 +143,13 @@ export function registerBrushGesture(view: ExcalidrawView): void {
     win.addEventListener("pointermove", onMove, true);
     win.addEventListener("pointerup", onUp, true);
     win.addEventListener("pointercancel", onCancel, true);
+    win.addEventListener("blur", onCancel);
     win.addEventListener("contextmenu", stopContextMenu, true);
     endDrag = finish;
   }, { capture: true });
 }
 
-function updateElements(api: Api, selected: readonly Element[], prop: string, value: string | number): void {
+function updateElements(api: Api, selected: readonly Element[], prop: string, value: (el: Element) => string | number): void {
   const ids = new Set(selected.map((el) => el.id));
   api.updateScene({
     elements: api.getSceneElementsIncludingDeleted().map((el) => {
@@ -128,7 +159,7 @@ function updateElements(api: Api, selected: readonly Element[], prop: string, va
       if (!applies || el.isDeleted) return el;
       return {
         ...el,
-        [prop]: value,
+        [prop]: value(el as Element),
         version: el.version + 1,
         versionNonce: Math.floor(Math.random() * 2 ** 31),
         updated: Date.now(),
@@ -172,7 +203,7 @@ function openColorPopup(
     if (prop === "strokeColor") api.updateScene({ appState: { currentItemStrokeColor: color }, captureUpdate });
     else api.updateScene({ appState: { currentItemBackgroundColor: color }, captureUpdate });
     const selected = api.getSceneElements().filter((el) => state.selectedElementIds[el.id]);
-    if (selected.length) updateElements(api, selected, prop, color);
+    if (selected.length) updateElements(api, selected, prop, () => color);
   };
 
   const addSection = (
