@@ -4,8 +4,8 @@
   "version": "2.30.2",
   "minAppVersion": "1.8.7",
   "description": "Sketch Your Mind. Edit and view Excalidraw drawings. Enter the world of 4D Visual PKM.",
-  "author": "Zsolt Viczian",
-  "authorUrl": "https://community.sketch-your-mind.com/em",
+  "author": "mefis2 (fork of Zsolt Viczian)",
+  "authorUrl": "https://github.com/mefis2",
   "fundingUrl": "https://ko-fi.com/zsolt",
   "helpUrl": "https://github.com/zsviczian/obsidian-excalidraw-plugin#readme",
   "isDesktopOnly": false
