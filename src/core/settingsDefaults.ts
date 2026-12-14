@@ -1,3 +1,4 @@
+import type { CustomShortcuts } from "src/view/managers/customShortcuts";
 import { DEFAULT_USER_FONTS } from "src/core/settings/userFontSettings";
 import type { UserFontSettings } from "src/types/fontRegistry";
 /**
@@ -275,6 +276,7 @@ export interface ExcalidrawSettings {
   doubleClickLinkOpenViewMode: boolean;
   rank: Rank;
   modifierKeyOverrides: { modifiers: Modifier[]; key: string }[];
+  customShortcuts: CustomShortcuts;
   showSplashscreen: boolean;
   pdfSettings: PDFExportSettings;
   disableContextMenu: boolean;
@@ -945,6 +947,7 @@ export const DEFAULT_SETTINGS: ExcalidrawSettings = {
   longPressMobile: 500,
   doubleClickLinkOpenViewMode: true,
   rank: "Bronze",
+  customShortcuts: {},
   modifierKeyOverrides: [
     { modifiers: ["Mod"], key: "Enter" },
     { modifiers: ["Mod"], key: "k" },

@@ -1923,6 +1923,24 @@ export default {
   HOTKEY_BUTTON_ADD_OVERRIDE: "Add New Override",
   HOTKEY_BUTTON_REMOVE: "Remove",
 
+  //ShortcutEditor
+  CUSTOM_SHORTCUTS_HEAD: "Custom shortcuts",
+  CUSTOM_SHORTCUTS_GROUP_DESC: "Change the keyboard shortcuts of the drawing canvas.",
+  CUSTOM_SHORTCUTS_DESC: "Applies inside the drawing canvas. The built-in help dialog and tooltips keep showing the default keys. Copy, paste, and keys such as Space, Enter, Esc, and the arrows cannot be changed.",
+  SHORTCUTS_CHANGE: "Change",
+  SHORTCUTS_CANCEL: "Cancel",
+  SHORTCUTS_DISABLE: "Disable shortcut",
+  SHORTCUTS_RESET: "Restore default",
+  SHORTCUTS_RESET_ALL: "Restore all defaults",
+  SHORTCUTS_DISABLED: "Disabled",
+  SHORTCUTS_PRESS_KEYS: "Press the new key combination (Esc cancels)",
+  SHORTCUTS_CONFLICT: "Also used by:",
+  SHORTCUTS_CATEGORY_TOOLS: "Tools",
+  SHORTCUTS_CATEGORY_EDIT: "Editing",
+  SHORTCUTS_CATEGORY_ARRANGE: "Arranging",
+  SHORTCUTS_CATEGORY_VIEW: "View",
+  SHORTCUTS_CATEGORY_STYLE: "Styling",
+
   //openDrawings.ts
   SELECT_FILE: "Select a file then press enter.",
   SELECT_COMMAND: "Select a command then press enter.",

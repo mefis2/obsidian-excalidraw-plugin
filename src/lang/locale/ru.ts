@@ -1788,6 +1788,24 @@ export default {
   HOTKEY_BUTTON_ADD_OVERRIDE: "Добавить новое переопределение",
   HOTKEY_BUTTON_REMOVE: "Удалить",
 
+  //ShortcutEditor
+  CUSTOM_SHORTCUTS_HEAD: "Свои сочетания клавиш",
+  CUSTOM_SHORTCUTS_GROUP_DESC: "Изменение сочетаний клавиш холста.",
+  CUSTOM_SHORTCUTS_DESC: "Действует внутри холста. Встроенная справка и подсказки продолжают показывать стандартные клавиши. Копирование, вставку и такие клавиши, как пробел, Enter, Esc и стрелки, изменить нельзя.",
+  SHORTCUTS_CHANGE: "Изменить",
+  SHORTCUTS_CANCEL: "Отмена",
+  SHORTCUTS_DISABLE: "Отключить сочетание",
+  SHORTCUTS_RESET: "Восстановить по умолчанию",
+  SHORTCUTS_RESET_ALL: "Восстановить все по умолчанию",
+  SHORTCUTS_DISABLED: "Отключено",
+  SHORTCUTS_PRESS_KEYS: "Нажмите новое сочетание клавиш (Esc — отмена)",
+  SHORTCUTS_CONFLICT: "Также используется:",
+  SHORTCUTS_CATEGORY_TOOLS: "Инструменты",
+  SHORTCUTS_CATEGORY_EDIT: "Редактирование",
+  SHORTCUTS_CATEGORY_ARRANGE: "Расположение",
+  SHORTCUTS_CATEGORY_VIEW: "Вид",
+  SHORTCUTS_CATEGORY_STYLE: "Оформление",
+
   //openDrawings.ts
   SELECT_FILE: "Выберите файл и нажмите Enter.",
   SELECT_COMMAND: "Выберите команду и нажмите Enter.",

@@ -1,3 +1,4 @@
+import { ShortcutEditor } from "src/shared/Dialogs/ShortcutEditor";
 import {
   App,
   ButtonComponent,
@@ -169,6 +170,7 @@ export class ExcalidrawSettingTab extends PluginSettingTab {
     void this.settingsPersistenceQueue.flush().catch((): void => undefined);
   };
   private hotkeyEditor: HotkeyEditor | null = null;
+  private shortcutEditor: ShortcutEditor | null = null;
   private fontPickers: FontPickerComponent[] = [];
   private legacyCrossLinkCleanup: (() => void) | null = null;
   //private reloadMathJax: boolean = false;
@@ -917,6 +919,12 @@ export class ExcalidrawSettingTab extends PluginSettingTab {
           renderLegacy: (container) => this.renderHotkeyEditor(container),
         },
         {
+          name: t("CUSTOM_SHORTCUTS_HEAD"),
+          description: t("CUSTOM_SHORTCUTS_GROUP_DESC"),
+          buildDefinitions: () => [this.createShortcutEditorDefinition()],
+          renderLegacy: (container) => this.renderShortcutEditor(container),
+        },
+        {
           name: t("THEME_HEAD"),
           description: t("THEME_DESC"),
           buildDefinitions: () => {
@@ -1488,6 +1496,7 @@ export class ExcalidrawSettingTab extends PluginSettingTab {
     }
 
     this.destroyHotkeyEditor();
+    this.destroyShortcutEditor();
     this.plugin.scriptEngine.updateScriptPath();
     /*    if(this.reloadMathJax) {
       this.plugin.loadMathJax();
@@ -3228,6 +3237,46 @@ export class ExcalidrawSettingTab extends PluginSettingTab {
   private destroyHotkeyEditor(): void {
     if (this.hotkeyEditor !== null) {
       this.disposeHotkeyEditor(this.hotkeyEditor);
+    }
+  }
+
+  private createShortcutEditorDefinition(): SettingDefinition<SettingBindingKey> {
+    return this.createRenderedDefinition({
+      name: t("CUSTOM_SHORTCUTS_HEAD"),
+      desc: t("CUSTOM_SHORTCUTS_DESC"),
+      aliases: ["custom shortcuts", "keyboard shortcuts", "keybindings"],
+      controlType: "shortcut editor",
+      render: (container) => this.renderShortcutEditor(container),
+    });
+  }
+
+  private renderShortcutEditor(container: HTMLElement): () => void {
+    this.destroyShortcutEditor();
+    container.createDiv({ text: t("CUSTOM_SHORTCUTS_DESC") });
+    const editor = new ShortcutEditor(
+      this.app,
+      container,
+      this.plugin.settings,
+      () => this.applySettingsUpdate(false),
+    );
+    this.shortcutEditor = editor;
+    editor.onload();
+    return () => this.disposeShortcutEditor(editor);
+  }
+
+  private disposeShortcutEditor(editor: ShortcutEditor): void {
+    editor.unload();
+    if (editor.isDirty) {
+      this.plugin.registerHotkeyOverrides();
+    }
+    if (this.shortcutEditor === editor) {
+      this.shortcutEditor = null;
+    }
+  }
+
+  private destroyShortcutEditor(): void {
+    if (this.shortcutEditor !== null) {
+      this.disposeShortcutEditor(this.shortcutEditor);
     }
   }
 

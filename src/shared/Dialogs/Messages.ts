@@ -17,6 +17,10 @@ I build this plugin as a labor of love. Curious about the philosophy behind it? 
 
 <div class="ex-coffee-div"><a href="${URLs.KO_FI_COM_ZSOLT}"><img src="${URLs.CDN_KO_FI_COM_CDN_KOFI3_PNG}" border="0" alt="Buy Me a Coffee at ko-fi.com"  height=45></a></div>
 `,
+"2.30.2": `
+## New
+- **Custom shortcuts.** Rebind or disable the drawing canvas shortcuts under **Custom shortcuts** in the plugin settings.
+`,
 "2.30.1": `
 ## New and improved
 - **System fonts on desktop.** In **Configure fonts**, select **Allow system font access**, then **Manage system fonts** to add installed fonts to the picker. Drawings may use a fallback on devices missing the font, and you can opt in to embedding eligible fonts in SVG exports. [#3111](${URLs.GITHUB_COM_ZSVICZIAN_OBSIDIAN_EXCALIDRAW_PLUGIN_PULL}/3111)

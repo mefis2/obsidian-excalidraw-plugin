@@ -1,3 +1,4 @@
+import { handleCustomShortcut } from "./managers/customShortcuts";
 import { syncFrameAnchors, readFrameProperty, resolveThumbnailFrame } from "src/utils/frameMetadata";
 import { readDrawingPreviewElements } from "src/utils/drawingPreviewScene";
 import { FrameThumbnailController } from "./managers/FrameThumbnailController";
@@ -1894,6 +1895,10 @@ export default class ExcalidrawView
   onload() {
     super.onload();
     this.displayLoadingText();
+    // Capture on the view so this runs before every handler of the editor.
+    this.registerDomEvent(this.containerEl, "keydown", (event) => {
+      handleCustomShortcut(this, event, this.plugin.settings.customShortcuts, DEVICE.isMacOS || DEVICE.isIOS);
+    }, { capture: true });
     if (this.plugin.settings.overrideObsidianFontSize) {
       setStyle(mainDocument.documentElement, {
         fontSize: "",

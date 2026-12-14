@@ -1824,6 +1824,24 @@ export default {
   HOTKEY_BUTTON_ADD_OVERRIDE: "新增新的熱鍵覆蓋",
   HOTKEY_BUTTON_REMOVE: "移除",
 
+  //ShortcutEditor
+  CUSTOM_SHORTCUTS_HEAD: "自訂快捷鍵",
+  CUSTOM_SHORTCUTS_GROUP_DESC: "變更繪圖畫布的鍵盤快捷鍵。",
+  CUSTOM_SHORTCUTS_DESC: "僅在繪圖畫布內生效。內建說明對話框和工具提示仍顯示預設按鍵。複製、貼上以及空白鍵、Enter、Esc、方向鍵等無法變更。",
+  SHORTCUTS_CHANGE: "變更",
+  SHORTCUTS_CANCEL: "取消",
+  SHORTCUTS_DISABLE: "停用快捷鍵",
+  SHORTCUTS_RESET: "還原預設值",
+  SHORTCUTS_RESET_ALL: "全部還原預設值",
+  SHORTCUTS_DISABLED: "已停用",
+  SHORTCUTS_PRESS_KEYS: "按下新的組合鍵（Esc 取消）",
+  SHORTCUTS_CONFLICT: "同時用於：",
+  SHORTCUTS_CATEGORY_TOOLS: "工具",
+  SHORTCUTS_CATEGORY_EDIT: "編輯",
+  SHORTCUTS_CATEGORY_ARRANGE: "排列",
+  SHORTCUTS_CATEGORY_VIEW: "檢視",
+  SHORTCUTS_CATEGORY_STYLE: "樣式",
+
   //openDrawings.ts
   SELECT_FILE: "選擇一個檔案後按回車",
   SELECT_COMMAND: "選擇一個命令後按回車",

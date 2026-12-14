@@ -1905,6 +1905,24 @@ export default {
   HOTKEY_BUTTON_ADD_OVERRIDE: "添加新的热键覆盖",
   HOTKEY_BUTTON_REMOVE: "移除",
 
+  //ShortcutEditor
+  CUSTOM_SHORTCUTS_HEAD: "自定义快捷键",
+  CUSTOM_SHORTCUTS_GROUP_DESC: "更改绘图画布的键盘快捷键。",
+  CUSTOM_SHORTCUTS_DESC: "仅在绘图画布内生效。内置帮助对话框和工具提示仍显示默认按键。复制、粘贴以及空格、Enter、Esc、方向键等无法更改。",
+  SHORTCUTS_CHANGE: "更改",
+  SHORTCUTS_CANCEL: "取消",
+  SHORTCUTS_DISABLE: "禁用快捷键",
+  SHORTCUTS_RESET: "恢复默认",
+  SHORTCUTS_RESET_ALL: "全部恢复默认",
+  SHORTCUTS_DISABLED: "已禁用",
+  SHORTCUTS_PRESS_KEYS: "按下新的组合键（Esc 取消）",
+  SHORTCUTS_CONFLICT: "同时用于：",
+  SHORTCUTS_CATEGORY_TOOLS: "工具",
+  SHORTCUTS_CATEGORY_EDIT: "编辑",
+  SHORTCUTS_CATEGORY_ARRANGE: "排列",
+  SHORTCUTS_CATEGORY_VIEW: "视图",
+  SHORTCUTS_CATEGORY_STYLE: "样式",
+
   //openDrawings.ts
   SELECT_FILE: "选择一个文件后按回车",
   SELECT_COMMAND: "选择一个命令后按回车",

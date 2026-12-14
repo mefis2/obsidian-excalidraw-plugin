@@ -18,6 +18,7 @@ import {
   Notice,
   TAbstractFile,
   FrontMatterCache,
+  Modifier,
 } from "obsidian";
 import {
   VIEW_TYPE_EXCALIDRAW,
@@ -986,7 +987,18 @@ export default class ExcalidrawPlugin extends Plugin {
 
     const scope = this.app.keymap.getRootScope();
     // Register overrides from settings
-    const overrideHandlers = this.settings.modifierKeyOverrides.map(
+    // Custom canvas shortcuts must also win over Obsidian hotkeys.
+    const customCombos = Object.values(this.settings.customShortcuts ?? {})
+      .filter((binding) => binding && (binding.mod || binding.alt))
+      .map((binding) => ({
+        modifiers: [
+          binding.mod && "Mod",
+          binding.alt && "Alt",
+          binding.shift && "Shift",
+        ].filter(Boolean) as Modifier[],
+        key: binding.key,
+      }));
+    const overrideHandlers = [...this.settings.modifierKeyOverrides, ...customCombos].map(
       (override) => {
         return scope.register(override.modifiers, override.key, () => true);
       },

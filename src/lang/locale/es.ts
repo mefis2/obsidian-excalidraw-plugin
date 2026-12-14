@@ -1898,6 +1898,24 @@ export default {
   HOTKEY_BUTTON_ADD_OVERRIDE: "Agregar nueva sobrescritura de atajo",
   HOTKEY_BUTTON_REMOVE: "Eliminar atajo",
 
+  //ShortcutEditor
+  CUSTOM_SHORTCUTS_HEAD: "Atajos personalizados",
+  CUSTOM_SHORTCUTS_GROUP_DESC: "Cambia los atajos de teclado del lienzo de dibujo.",
+  CUSTOM_SHORTCUTS_DESC: "Se aplica dentro del lienzo. La ayuda integrada y las descripciones emergentes siguen mostrando las teclas predeterminadas. Copiar, pegar y teclas como Espacio, Intro, Esc y las flechas no se pueden cambiar.",
+  SHORTCUTS_CHANGE: "Cambiar",
+  SHORTCUTS_CANCEL: "Cancelar",
+  SHORTCUTS_DISABLE: "Desactivar atajo",
+  SHORTCUTS_RESET: "Restaurar predeterminado",
+  SHORTCUTS_RESET_ALL: "Restaurar todos los predeterminados",
+  SHORTCUTS_DISABLED: "Desactivado",
+  SHORTCUTS_PRESS_KEYS: "Pulsa la nueva combinación de teclas (Esc cancela)",
+  SHORTCUTS_CONFLICT: "También lo usa:",
+  SHORTCUTS_CATEGORY_TOOLS: "Herramientas",
+  SHORTCUTS_CATEGORY_EDIT: "Edición",
+  SHORTCUTS_CATEGORY_ARRANGE: "Organización",
+  SHORTCUTS_CATEGORY_VIEW: "Vista",
+  SHORTCUTS_CATEGORY_STYLE: "Estilo",
+
   //openDrawings.ts
   SELECT_FILE: "Selecciona un archivo y luego presiona Enter.",
   SELECT_COMMAND: "Selecciona un comando y luego presiona Enter.",
