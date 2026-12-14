@@ -52,5 +52,7 @@ test("the canvas handler sends the default key once and leaves inputs alone", as
     target.closest = selector => selector.startsWith("textarea") ? null : {};
     assert.equal(handle(view, event(), custom, false), false);
     assert.equal(sent.length, 1);
+    target.closest = selector => selector === ".excalidraw" || selector === "input[type=radio]" ? {} : null;
+    assert.equal(handle(view, event(), custom, false), true, "a focused panel radio still translates");
   } finally { graph.close(); }
 });

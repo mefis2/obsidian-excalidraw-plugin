@@ -1511,6 +1511,7 @@ export class ExcalidrawSettingTab extends PluginSettingTab {
     this.detachLegacySettingsCrossLinks();
     this.destroyFontPickers();
     this.destroyHotkeyEditor();
+    this.destroyShortcutEditor();
     const { containerEl } = this;
     containerEl.addClass("excalidraw-settings");
     this.containerEl.empty();

@@ -288,7 +288,10 @@ export function handleCustomShortcut(
   if (!target?.closest?.(".excalidraw") || !view.containerEl.contains(target) || view.isClosingOrMigrating()) return false;
   if (target.closest("[role=dialog], [role=menu], .excalidraw__embeddable-container")) return false;
   const inTextEditor = !!target.closest("textarea.excalidraw-wysiwyg");
-  if (!inTextEditor && target.closest("input, textarea, select, [contenteditable]")) return false;
+  // Same rule as the editor: panel radios and sliders must not swallow shortcuts.
+  if (!inTextEditor && target.closest(
+    "textarea, select, [contenteditable], input[type=text], input[type=number], input[type=password], input[type=search]",
+  )) return false;
 
   const pressed = bindingFromEvent(event, isApple);
   if (!pressed) return false;
