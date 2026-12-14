@@ -4,412 +4,417 @@
     {
       "name": "show-cli-instructions",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 148
+      "line": 149
     },
     {
       "name": "thinking-frameworks-new-drawing",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 201
+      "line": 202
     },
     {
       "name": "thinking-frameworks-library",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 209
+      "line": 210
+    },
+    {
+      "name": "custom-shortcuts",
+      "path": "src/core/managers/CommandManager.ts",
+      "line": 218
     },
     {
       "name": "excalidraw-convert-image-from-url-to-local-file",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 288
+      "line": 294
     },
     {
       "name": "excalidraw-unzip-file",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 307
+      "line": 313
     },
     {
       "name": "excalidraw-publish-svg-check",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 357
+      "line": 363
     },
     {
       "name": "excalidraw-embeddable-poroperties",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 372
+      "line": 378
     },
     {
       "name": "excalidraw-embeddables-relative-scale",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 414
+      "line": 420
     },
     {
       "name": "open-image-excalidraw-source",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 449
+      "line": 455
     },
     {
       "name": "excalidraw-disable-autosave",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 518
+      "line": 524
     },
     {
       "name": "excalidraw-enable-autosave",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 533
+      "line": 539
     },
     {
       "name": "excalidraw-toggle-session-view-mode",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 548
+      "line": 554
     },
     {
       "name": "excalidraw-download-lib",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 564
+      "line": 570
     },
     {
       "name": "excalidraw-open-sidepanel",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 570
+      "line": 576
     },
     {
       "name": "insert-lucide-icon",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 578
+      "line": 584
     },
     {
       "name": "visual-resources",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 584
+      "line": 590
     },
     {
       "name": "visual-resources-icons",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 589
+      "line": 595
     },
     {
       "name": "excalidraw-open",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 594
+      "line": 600
     },
     {
       "name": "excalidraw-open-on-current",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 602
+      "line": 608
     },
     {
       "name": "excalidraw-insert-transclusion",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 610
+      "line": 616
     },
     {
       "name": "excalidraw-insert-last-active-transclusion",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 622
+      "line": 628
     },
     {
       "name": "excalidraw-autocreate",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 643
+      "line": 649
     },
     {
       "name": "excalidraw-autocreate-newtab",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 654
+      "line": 660
     },
     {
       "name": "excalidraw-autocreate-on-current",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 665
+      "line": 671
     },
     {
       "name": "excalidraw-autocreate-popout",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 676
+      "line": 682
     },
     {
       "name": "excalidraw-autocreate-and-embed",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 715
+      "line": 721
     },
     {
       "name": "excalidraw-autocreate-and-embed-new-tab",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 727
+      "line": 733
     },
     {
       "name": "excalidraw-autocreate-and-embed-on-current",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 739
+      "line": 745
     },
     {
       "name": "excalidraw-autocreate-and-embed-popout",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 751
+      "line": 757
     },
     {
       "name": "run-ocr",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 766
+      "line": 772
     },
     {
       "name": "rerun-ocr",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 786
+      "line": 792
     },
     {
       "name": "run-ocr-selectedelements",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 806
+      "line": 812
     },
     {
       "name": "search-text",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 830
+      "line": 836
     },
     {
       "name": "navigate-to-frame",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 848
+      "line": 854
     },
     {
       "name": "fullscreen",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 859
+      "line": 865
     },
     {
       "name": "disable-binding",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 881
+      "line": 887
     },
     {
       "name": "disable-framerendering",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 899
+      "line": 905
     },
     {
       "name": "frame-settings",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 917
+      "line": 923
     },
     {
       "name": "copy-link-to-drawing",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 935
+      "line": 941
     },
     {
       "name": "copy-selection-for-agent",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 953
+      "line": 959
     },
     {
       "name": "disable-frameclipping",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 964
+      "line": 970
     },
     {
       "name": "export-image",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 982
+      "line": 988
     },
     {
       "name": "save",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1003
+      "line": 1009
     },
     {
       "name": "toggle-lock",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1016
+      "line": 1022
     },
     {
       "name": "scriptengine-store",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1037
+      "line": 1043
     },
     {
       "name": "delete-file",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1051
+      "line": 1057
     },
     {
       "name": "convert-text2MD",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1082
+      "line": 1088
     },
     {
       "name": "insert-link",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1113
+      "line": 1119
     },
     {
       "name": "insert-cmd",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1136
+      "line": 1142
     },
     {
       "name": "insert-link-to-element",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1158
+      "line": 1164
     },
     {
       "name": "insert-link-to-element-group",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1176
+      "line": 1182
     },
     {
       "name": "insert-link-to-element-frame",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1194
+      "line": 1200
     },
     {
       "name": "insert-link-to-element-frame-clipped",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1212
+      "line": 1218
     },
     {
       "name": "insert-link-to-element-area",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1230
+      "line": 1236
     },
     {
       "name": "toggle-lefthanded-mode",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1248
+      "line": 1254
     },
     {
       "name": "toggle-enable-context-menu",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1277
+      "line": 1283
     },
     {
       "name": "flip-image",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1292
+      "line": 1298
     },
     {
       "name": "duplicate-image",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1352
+      "line": 1358
     },
     {
       "name": "reset-image-to-100",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1417
+      "line": 1423
     },
     {
       "name": "reset-image-ar",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1472
+      "line": 1478
     },
     {
       "name": "open-link-props",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1515
+      "line": 1521
     },
     {
       "name": "convert-card-to-file",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1558
+      "line": 1564
     },
     {
       "name": "insert-active-pdfpage",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1595
+      "line": 1601
     },
     {
       "name": "crop-image",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1661
+      "line": 1667
     },
     {
       "name": "annotate-image",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 1996
+      "line": 2002
     },
     {
       "name": "insert-editable-markdown-image",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2292
+      "line": 2298
     },
     {
       "name": "edit-selected-markdown-image",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2307
+      "line": 2313
     },
     {
       "name": "refresh-scene-images",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2330
+      "line": 2336
     },
     {
       "name": "insert-image",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2356
+      "line": 2362
     },
     {
       "name": "import-svg",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2374
+      "line": 2380
     },
     {
       "name": "release-notes",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2392
+      "line": 2398
     },
     {
       "name": "view-autostart-scripts",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2406
+      "line": 2412
     },
     {
       "name": "tray-mode",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2414
+      "line": 2420
     },
     {
       "name": "insert-md",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2439
+      "line": 2445
     },
     {
       "name": "insert-pdf",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2457
+      "line": 2463
     },
     {
       "name": "insert-pdf",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2476
+      "line": 2482
     },
     {
       "name": "universal-add-file",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2507
+      "line": 2513
     },
     {
       "name": "universal-card",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2529
+      "line": 2535
     },
     {
       "name": "insert-LaTeX-symbol",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2547
+      "line": 2553
     },
     {
       "name": "toggle-excalidraw-view",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2565
+      "line": 2571
     },
     {
       "name": "convert-to-excalidraw",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2598
+      "line": 2604
     },
     {
       "name": "convert-excalidraw",
       "path": "src/core/managers/CommandManager.ts",
-      "line": 2630
+      "line": 2636
     }
   ],
   "publicEA": [

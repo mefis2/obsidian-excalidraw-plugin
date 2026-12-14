@@ -1,3 +1,4 @@
+import { ShortcutModal } from "src/shared/Dialogs/ShortcutModal";
 import {
   TFile,
   App,
@@ -213,6 +214,11 @@ export class CommandManager {
   }
 
   private registerCommands() {
+    this.addCommand({
+      id: "custom-shortcuts",
+      name: t("CUSTOM_SHORTCUTS_HEAD"),
+      callback: () => new ShortcutModal(this.plugin).open(),
+    });
     this.openDialog = new OpenFileDialog(this.app, this.plugin);
     this.insertLinkDialog = new InsertLinkDialog(this.plugin);
     this.insertCommandDialog = new InsertCommandDialog(this.app);
