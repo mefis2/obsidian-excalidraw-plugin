@@ -2566,6 +2566,10 @@
       "mode": "direct-module-or-tooling"
     },
     {
+      "path": "scripts/testing/brushSize.test.mjs",
+      "mode": "direct-module-or-tooling"
+    },
+    {
       "path": "scripts/testing/bundle.test.mjs",
       "mode": "isolated-or-extracted"
     },

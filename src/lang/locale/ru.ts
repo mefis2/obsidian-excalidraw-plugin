@@ -1788,6 +1788,10 @@ export default {
   HOTKEY_BUTTON_ADD_OVERRIDE: "Добавить новое переопределение",
   HOTKEY_BUTTON_REMOVE: "Удалить",
 
+  //brushGesture
+  GESTURE_STROKE: "Обводка",
+  GESTURE_BACKGROUND: "Фон",
+
   //ShortcutEditor
   CUSTOM_SHORTCUTS_HEAD: "Свои сочетания клавиш",
   CUSTOM_SHORTCUTS_GROUP_DESC: "Изменение сочетаний клавиш холста.",

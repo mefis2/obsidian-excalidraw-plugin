@@ -1,3 +1,4 @@
+import { registerBrushGesture } from "./managers/brushGesture";
 import { handleCustomShortcut } from "./managers/customShortcuts";
 import { syncFrameAnchors, readFrameProperty, resolveThumbnailFrame } from "src/utils/frameMetadata";
 import { readDrawingPreviewElements } from "src/utils/drawingPreviewScene";
@@ -1895,6 +1896,7 @@ export default class ExcalidrawView
   onload() {
     super.onload();
     this.displayLoadingText();
+    registerBrushGesture(this);
     // Capture on the view so this runs before every handler of the editor.
     this.registerDomEvent(this.containerEl, "keydown", (event) => {
       handleCustomShortcut(this, event, this.plugin.settings.customShortcuts, DEVICE.isMacOS || DEVICE.isIOS);

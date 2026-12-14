@@ -1898,6 +1898,10 @@ export default {
   HOTKEY_BUTTON_ADD_OVERRIDE: "Agregar nueva sobrescritura de atajo",
   HOTKEY_BUTTON_REMOVE: "Eliminar atajo",
 
+  //brushGesture
+  GESTURE_STROKE: "Trazo",
+  GESTURE_BACKGROUND: "Fondo",
+
   //ShortcutEditor
   CUSTOM_SHORTCUTS_HEAD: "Atajos personalizados",
   CUSTOM_SHORTCUTS_GROUP_DESC: "Cambia los atajos de teclado del lienzo de dibujo.",

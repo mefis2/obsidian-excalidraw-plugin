@@ -1905,6 +1905,10 @@ export default {
   HOTKEY_BUTTON_ADD_OVERRIDE: "添加新的热键覆盖",
   HOTKEY_BUTTON_REMOVE: "移除",
 
+  //brushGesture
+  GESTURE_STROKE: "描边",
+  GESTURE_BACKGROUND: "背景",
+
   //ShortcutEditor
   CUSTOM_SHORTCUTS_HEAD: "自定义快捷键",
   CUSTOM_SHORTCUTS_GROUP_DESC: "更改绘图画布的键盘快捷键。",

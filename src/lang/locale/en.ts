@@ -1923,6 +1923,10 @@ export default {
   HOTKEY_BUTTON_ADD_OVERRIDE: "Add New Override",
   HOTKEY_BUTTON_REMOVE: "Remove",
 
+  //brushGesture
+  GESTURE_STROKE: "Stroke",
+  GESTURE_BACKGROUND: "Background",
+
   //ShortcutEditor
   CUSTOM_SHORTCUTS_HEAD: "Custom shortcuts",
   CUSTOM_SHORTCUTS_GROUP_DESC: "Change the keyboard shortcuts of the drawing canvas.",

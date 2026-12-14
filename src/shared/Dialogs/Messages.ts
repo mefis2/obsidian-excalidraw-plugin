@@ -17,8 +17,10 @@ I build this plugin as a labor of love. Curious about the philosophy behind it? 
 
 <div class="ex-coffee-div"><a href="${URLs.KO_FI_COM_ZSOLT}"><img src="${URLs.CDN_KO_FI_COM_CDN_KOFI3_PNG}" border="0" alt="Buy Me a Coffee at ko-fi.com"  height=45></a></div>
 `,
-"2.30.3": `
+"2.30.4": `
 ## New
+- **Alt + right drag** on the canvas changes the pen, shape outline, or text size.
+- **Alt + right click** opens a color popup at the cursor.
 - **Custom shortcuts.** Rebind or disable the drawing canvas shortcuts under **Custom shortcuts** in the plugin settings, the canvas menu, or the command palette.
 `,
 "2.30.1": `

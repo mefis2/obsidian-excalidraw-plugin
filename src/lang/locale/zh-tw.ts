@@ -1824,6 +1824,10 @@ export default {
   HOTKEY_BUTTON_ADD_OVERRIDE: "新增新的熱鍵覆蓋",
   HOTKEY_BUTTON_REMOVE: "移除",
 
+  //brushGesture
+  GESTURE_STROKE: "筆畫",
+  GESTURE_BACKGROUND: "背景",
+
   //ShortcutEditor
   CUSTOM_SHORTCUTS_HEAD: "自訂快捷鍵",
   CUSTOM_SHORTCUTS_GROUP_DESC: "變更繪圖畫布的鍵盤快捷鍵。",
