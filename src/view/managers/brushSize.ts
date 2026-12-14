@@ -29,6 +29,13 @@ export class WidthMemory {
     return ["rectangle", "diamond", "ellipse", "arrow", "line"].includes(tool) ? "shape" : null;
   }
 
+  /** A gesture set the width for this kind. */
+  choose(kind: WidthKind, width: number): void {
+    if (kind !== this.kind) this.widths[this.kind] = this.current;
+    this.kind = kind;
+    this.current = this.widths[kind] = width;
+  }
+
   /** Returns the width to restore when the tool changes kind, else null. */
   update(tool: string, width: number | undefined): { width: number | undefined } | null {
     const kind = WidthMemory.kindOf(tool);

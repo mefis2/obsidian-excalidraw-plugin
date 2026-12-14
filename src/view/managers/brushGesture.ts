@@ -38,6 +38,13 @@ export function registerBrushGesture(view: ExcalidrawView): void {
     endDrag?.();
   });
 
+  // Alt + right click belongs to the gesture, whenever the platform reports it.
+  view.registerDomEvent(view.containerEl, "contextmenu", (event) => {
+    if (!event.altKey || (event.target as HTMLElement).tagName !== "CANVAS") return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, { capture: true });
+
   view.registerDomEvent(view.containerEl, "pointerdown", (event) => {
     closePopup?.();
     if (event.button !== 2 || !event.altKey) return;
@@ -49,8 +56,8 @@ export function registerBrushGesture(view: ExcalidrawView): void {
 
     const tool = state.activeTool.type;
     const selected = api.getSceneElements().filter((el) => state.selectedElementIds[el.id]);
-    const type = COLOR_TOOLS.includes(tool) ? tool : selected[0]?.type;
-    if (!type) return;
+    // With nothing to act on (selection, hand, eraser) the gesture sets up the pen.
+    const type = COLOR_TOOLS.includes(tool) ? tool : selected[0]?.type ?? "freedraw";
 
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -60,8 +67,8 @@ export function registerBrushGesture(view: ExcalidrawView): void {
     const win = view.ownerWindow;
     const isText = type === "text";
     const freedraw = type === "freedraw";
-    // With the selection tool only the selected elements change.
-    const drawing = COLOR_TOOLS.includes(tool);
+    // With the selection tool and a selection, only the selected elements change.
+    const drawing = COLOR_TOOLS.includes(tool) || !selected.length;
     const startSize = isText
       ? state.currentItemFontSize
       : (!drawing && selected[0].strokeWidth) || state.currentItemStrokeWidth ||
@@ -91,8 +98,10 @@ export function registerBrushGesture(view: ExcalidrawView): void {
       if (drawing && isText) api.updateScene({ appState: { currentItemFontSize: size }, captureUpdate });
       else if (drawing) {
         const kind = WidthMemory.kindOf(type);
-        if (kind && !widthMemories.has(view)) {
-          widthMemories.set(view, new WidthMemory(kind, state.currentItemStrokeWidth));
+        if (kind) {
+          const memory = widthMemories.get(view) ?? new WidthMemory(kind, state.currentItemStrokeWidth);
+          widthMemories.set(view, memory);
+          memory.choose(kind, size);
         }
         api.updateScene({ appState: { currentItemStrokeWidth: size }, captureUpdate });
       }
@@ -108,11 +117,6 @@ export function registerBrushGesture(view: ExcalidrawView): void {
       preview.dataset.size = String(size);
     };
 
-    const stopContextMenu = (menu: MouseEvent) => {
-      menu.preventDefault();
-      menu.stopImmediatePropagation();
-    };
-
     const finish = () => {
       win.removeEventListener("pointermove", onMove, true);
       win.removeEventListener("pointerup", onUp, true);
@@ -120,8 +124,6 @@ export function registerBrushGesture(view: ExcalidrawView): void {
       win.removeEventListener("blur", onCancel);
       preview?.remove();
       endDrag = null;
-      // Windows fires contextmenu right after the button is released.
-      win.setTimeout(() => win.removeEventListener("contextmenu", stopContextMenu, true), 100);
     };
 
     const onUp = (up: PointerEvent) => {
@@ -144,7 +146,6 @@ export function registerBrushGesture(view: ExcalidrawView): void {
     win.addEventListener("pointerup", onUp, true);
     win.addEventListener("pointercancel", onCancel, true);
     win.addEventListener("blur", onCancel);
-    win.addEventListener("contextmenu", stopContextMenu, true);
     endDrag = finish;
   }, { capture: true });
 }
