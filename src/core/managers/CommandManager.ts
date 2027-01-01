@@ -1,4 +1,5 @@
 import { ShortcutModal } from "src/shared/Dialogs/ShortcutModal";
+import { toggleAiDrawBar } from "src/view/managers/aiDraw/aiDrawBar";
 import {
   TFile,
   App,
@@ -218,6 +219,16 @@ export class CommandManager {
       id: "custom-shortcuts",
       name: t("CUSTOM_SHORTCUTS_HEAD"),
       callback: () => new ShortcutModal(this.plugin).open(),
+    });
+    this.addCommand({
+      id: "ai-draw-bar",
+      name: t("AI_DRAW_TITLE"),
+      checkCallback: (checking: boolean) => {
+        const view = this.app.workspace.getActiveViewOfType(ExcalidrawView);
+        if (!view) return false;
+        if (!checking) toggleAiDrawBar(view);
+        return true;
+      },
     });
     this.openDialog = new OpenFileDialog(this.app, this.plugin);
     this.insertLinkDialog = new InsertLinkDialog(this.plugin);

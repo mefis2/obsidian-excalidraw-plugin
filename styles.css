@@ -3935,3 +3935,60 @@ button.excalidraw-font-picker {
 .excalidraw-color-popup.is-dark .excalidraw-color-popup__swatch {
   filter: invert(93%) hue-rotate(180deg);
 }
+
+/* Draw with Claude prompt bar */
+.excalidraw-ai-host { position: relative; }
+.excalidraw-ai-bar {
+  position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%);
+  width: min(720px, calc(100% - 32px)); z-index: 20;
+  display: flex; flex-direction: column; gap: 8px;
+  transition: opacity 140ms ease, transform 160ms cubic-bezier(.2,.9,.3,1.2);
+}
+.excalidraw-ai-bar.is-hidden { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(10px); }
+.excalidraw-ai-log { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; padding: 2px; }
+.excalidraw-ai-log.is-empty { display: none; }
+.excalidraw-ai-msg {
+  align-self: flex-start; max-width: 88%; padding: 7px 11px; border-radius: 14px;
+  font-size: var(--font-ui-small); line-height: 1.4; white-space: pre-wrap; user-select: text;
+  background: var(--background-primary); border: 1px solid var(--background-modifier-border);
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+.excalidraw-ai-msg.is-user { align-self: flex-end; background: var(--interactive-accent); color: var(--text-on-accent); border-color: transparent; }
+.excalidraw-ai-msg.is-error { color: var(--text-error); }
+.excalidraw-ai-msg.is-info { color: var(--text-muted); font-size: var(--font-ui-smaller); background: var(--background-secondary); }
+.excalidraw-ai-msg.is-script { align-self: stretch; max-width: 100%; }
+.excalidraw-ai-script-title { font-weight: 600; margin-bottom: 6px; }
+.excalidraw-ai-code { max-height: 180px; overflow: auto; margin: 0 0 8px; padding: 8px; border-radius: 8px; font-size: 12px; background: var(--background-secondary); white-space: pre; }
+.excalidraw-ai-script-actions { display: flex; gap: 6px; }
+.excalidraw-ai-card {
+  background: var(--background-primary); border: 1px solid var(--background-modifier-border);
+  border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.08);
+  padding: 10px 10px 8px;
+}
+.excalidraw-ai-bar.is-running .excalidraw-ai-card { border-color: var(--interactive-accent); }
+.excalidraw-ai-input {
+  width: 100%; resize: none; border: none !important; outline: none !important; box-shadow: none !important;
+  background: transparent !important; font-size: 15px; line-height: 1.45; padding: 4px 6px; min-height: 44px; max-height: 180px;
+}
+.excalidraw-ai-footer { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.excalidraw-ai-tools { display: flex; align-items: center; gap: 4px; }
+.excalidraw-ai-status { flex: 1; text-align: right; font-size: var(--font-ui-smaller); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.excalidraw-ai-badge { display: inline-flex; align-items: center; gap: 4px; font-size: var(--font-ui-smaller); font-weight: 600; color: var(--text-accent); padding: 0 6px; }
+.excalidraw-ai-badge svg { width: 14px; height: 14px; }
+.excalidraw-ai-bar button.excalidraw-ai-pill {
+  height: 26px; padding: 0 10px; border-radius: 13px; font-size: var(--font-ui-smaller); box-shadow: none;
+  background: var(--background-secondary); border: 1px solid var(--background-modifier-border);
+}
+.excalidraw-ai-bar button.excalidraw-ai-icon {
+  width: 28px; height: 28px; padding: 0; border-radius: 8px; background: transparent; box-shadow: none; color: var(--text-muted);
+}
+.excalidraw-ai-bar button.excalidraw-ai-icon:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+.excalidraw-ai-bar button.excalidraw-ai-icon.is-active { color: var(--text-accent); }
+.excalidraw-ai-bar button.excalidraw-ai-icon svg { width: 16px; height: 16px; }
+.excalidraw-ai-bar button.excalidraw-ai-send {
+  width: 32px; height: 32px; padding: 0; border-radius: 50%; box-shadow: none;
+  background: var(--interactive-accent); color: var(--text-on-accent);
+}
+.excalidraw-ai-bar button.excalidraw-ai-send.is-running { background: var(--text-error); }
+.excalidraw-ai-bar button.excalidraw-ai-send svg { width: 16px; height: 16px; }
+@media (prefers-reduced-motion: reduce) { .excalidraw-ai-bar { transition: none; } }

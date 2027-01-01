@@ -1,4 +1,5 @@
 import { registerBrushGesture, syncToolWidth } from "./managers/brushGesture";
+import { toggleAiDrawBar } from "./managers/aiDraw/aiDrawBar";
 import { handleCustomShortcut } from "./managers/customShortcuts";
 import { syncFrameAnchors, readFrameProperty, resolveThumbnailFrame } from "src/utils/frameMetadata";
 import { readDrawingPreviewElements } from "src/utils/drawingPreviewScene";
@@ -456,7 +457,7 @@ const warningUnknowSeriousError = () => {
   new Notice(t("WARNING_SERIOUS_ERROR"), 60000);
 };
 
-type ActionButtons = "save" | "isRaw" | "link" | "scriptInstall";
+type ActionButtons = "save" | "isRaw" | "link" | "scriptInstall" | "aiDraw";
 
 interface SetViewDataLoad {
   readonly promise: Promise<void>;
@@ -1849,6 +1850,11 @@ export default class ExcalidrawView
   addTabTitlebarButtons() {
     this.actionButtons = this.plugin.settings.showTabTitlebarButtons
       ? {
+          aiDraw: this.addAction(
+            "sparkles",
+            !DEVICE.isMobile ? t("AI_DRAW_TITLE") : "",
+            () => toggleAiDrawBar(this),
+          ),
           scriptInstall: this.addAction(
             SCRIPTENGINE_ICON_NAME,
             !DEVICE.isMobile ? t("INSTALL_SCRIPT_BUTTON") : "",

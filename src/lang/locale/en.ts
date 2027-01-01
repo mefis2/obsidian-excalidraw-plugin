@@ -1927,6 +1927,26 @@ export default {
   GESTURE_STROKE: "Stroke",
   GESTURE_BACKGROUND: "Background",
 
+  //aiDraw
+  AI_DRAW_TITLE: "Draw with Claude",
+  AI_DRAW_PLACEHOLDER: "Ask Claude to draw or change something… (Enter to send, Shift+Enter new line)",
+  AI_DRAW_MODEL: "Model (click to switch)",
+  AI_DRAW_IMAGE: "Send a picture of the drawing",
+  AI_DRAW_NEW_CHAT: "New chat",
+  AI_DRAW_NEW_CHAT_DONE: "New chat started.",
+  AI_DRAW_CLOSE: "Close (Esc)",
+  AI_DRAW_SEND: "Send / stop",
+  AI_DRAW_THINKING: "Claude is working…",
+  AI_DRAW_FIXING: "Fixing…",
+  AI_DRAW_RETRYING: "Claude is correcting its reply",
+  AI_DRAW_DONE: "Done.",
+  AI_DRAW_DESKTOP_ONLY: "Draw with Claude needs the desktop app and the Claude Code CLI.",
+  AI_DRAW_SCRIPT_ASK: "Claude wants to run this script on the drawing:",
+  AI_DRAW_SCRIPT_RUN: "Run",
+  AI_DRAW_SCRIPT_CANCEL: "Skip",
+  AI_DRAW_SCRIPT_ALWAYS: "Always run",
+  AI_DRAW_SCRIPT_SKIPPED: "Script skipped.",
+
   //ShortcutEditor
   CUSTOM_SHORTCUTS_HEAD: "Custom shortcuts",
   CUSTOM_SHORTCUTS_GROUP_DESC: "Change the keyboard shortcuts of the drawing canvas.",

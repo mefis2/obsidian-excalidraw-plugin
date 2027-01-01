@@ -277,6 +277,10 @@ export interface ExcalidrawSettings {
   rank: Rank;
   modifierKeyOverrides: { modifiers: Modifier[]; key: string }[];
   customShortcuts: CustomShortcuts;
+  aiDrawModel: string;
+  aiDrawSendImage: boolean;
+  aiDrawAutoRunScripts: boolean;
+  aiDrawCliPath: string;
   showSplashscreen: boolean;
   pdfSettings: PDFExportSettings;
   disableContextMenu: boolean;
@@ -948,6 +952,10 @@ export const DEFAULT_SETTINGS: ExcalidrawSettings = {
   doubleClickLinkOpenViewMode: true,
   rank: "Bronze",
   customShortcuts: {},
+  aiDrawModel: "sonnet",
+  aiDrawSendImage: true,
+  aiDrawAutoRunScripts: false,
+  aiDrawCliPath: "claude",
   modifierKeyOverrides: [
     { modifiers: ["Mod"], key: "Enter" },
     { modifiers: ["Mod"], key: "k" },
