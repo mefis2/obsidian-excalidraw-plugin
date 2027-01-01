@@ -3992,3 +3992,12 @@ button.excalidraw-font-picker {
 .excalidraw-ai-bar button.excalidraw-ai-send.is-running { background: var(--text-error); }
 .excalidraw-ai-bar button.excalidraw-ai-send svg { width: 16px; height: 16px; }
 @media (prefers-reduced-motion: reduce) { .excalidraw-ai-bar { transition: none; } }
+.excalidraw-ai-fab {
+  position: absolute; right: 16px; bottom: 64px; z-index: 19;
+  width: 40px; height: 40px; padding: 0 !important; border-radius: 50% !important;
+  background: var(--interactive-accent) !important; color: var(--text-on-accent) !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25) !important; display: flex; align-items: center; justify-content: center;
+  transition: transform 120ms ease;
+}
+.excalidraw-ai-fab:hover { transform: scale(1.08); }
+.excalidraw-ai-fab svg { width: 20px; height: 20px; }

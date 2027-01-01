@@ -25,6 +25,16 @@ export function toggleAiDrawBar(view: ExcalidrawView): void {
   bar.toggle();
 }
 
+/** Floating canvas button, visible even when the tab header is hidden. */
+export function addAiDrawButton(view: ExcalidrawView): void {
+  view.containerEl.addClass("excalidraw-ai-host");
+  const btn = view.containerEl.createEl("button", { cls: "excalidraw-ai-fab", attr: { "aria-label": t("AI_DRAW_TITLE") } });
+  setIcon(btn, "sparkles");
+  btn.addEventListener("pointerdown", (event) => event.stopPropagation());
+  btn.onclick = () => toggleAiDrawBar(view);
+  view.register(() => btn.remove());
+}
+
 type Entry = { role: "user" | "ai" | "error" | "info"; text: string };
 
 class AiDrawBar {

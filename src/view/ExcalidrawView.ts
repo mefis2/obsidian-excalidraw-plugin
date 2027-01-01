@@ -1,5 +1,5 @@
 import { registerBrushGesture, syncToolWidth } from "./managers/brushGesture";
-import { toggleAiDrawBar } from "./managers/aiDraw/aiDrawBar";
+import { addAiDrawButton, toggleAiDrawBar } from "./managers/aiDraw/aiDrawBar";
 import { handleCustomShortcut } from "./managers/customShortcuts";
 import { syncFrameAnchors, readFrameProperty, resolveThumbnailFrame } from "src/utils/frameMetadata";
 import { readDrawingPreviewElements } from "src/utils/drawingPreviewScene";
@@ -1903,6 +1903,7 @@ export default class ExcalidrawView
     super.onload();
     this.displayLoadingText();
     registerBrushGesture(this);
+    addAiDrawButton(this);
     // Capture on the view so this runs before every handler of the editor.
     this.registerDomEvent(this.containerEl, "keydown", (event) => {
       handleCustomShortcut(this, event, this.plugin.settings.customShortcuts, DEVICE.isMacOS || DEVICE.isIOS);
